@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshOpenRAG</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>FreshOpenRAG</h1>
+        <p>Upload one PDF, create a knowledge base, and chat on it.</p>
+      </div>
+      <div id="statusBadge" class="status-badge">Checking OpenRAG…</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-left">
+        <div class="card">
+          <h2>1. Upload PDF</h2>
+          <form id="uploadForm" class="stack">
+            <input id="fileInput" type="file" accept="application/pdf,.pdf" />
+            <button id="uploadButton" type="submit">Create knowledge base</button>
+          </form>
+          <div id="kbSummary" class="kb-summary empty">No knowledge base uploaded yet.</div>
+        </div>
+
+        <div class="card chat-card">
+          <div class="chat-header">
+            <h2>2. Chat</h2>
+            <span id="chatHint">Upload a PDF to enable chat.</span>
+          </div>
+
+          <div id="messages" class="messages">
+            <div class="empty-state">Your chat messages and citations will show up here.</div>
+          </div>
+
+          <form id="chatForm" class="chat-form">
+            <textarea
+              id="messageInput"
+              rows="3"
+              placeholder="Ask something about the uploaded PDF…"
+              disabled
+            ></textarea>
+            <button id="sendButton" type="submit" disabled>Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel panel-right">
+        <div class="card viewer-card">
+          <div class="viewer-header">
+            <div>
+              <h2>3. Click a citation</h2>
+              <p id="viewerHint">The highlighted chunk preview and original PDF page will open here.</p>
+            </div>
+            <a id="openPdfLink" class="secondary-link disabled" target="_blank" rel="noreferrer">Open PDF page</a>
+          </div>
+
+          <div id="citationMeta" class="citation-meta empty">
+            No citation selected yet.
+          </div>
+
+          <div class="preview-wrap">
+            <img id="previewImage" alt="Citation preview" hidden />
+            <div id="previewEmpty" class="empty-state">Click a citation badge under an answer.</div>
+          </div>
+
+          <iframe id="pdfFrame" class="pdf-frame" title="Original PDF"></iframe>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <script type="module" src="/assets/app.js"></script>
+  </body>
+</html>
